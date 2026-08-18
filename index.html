@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday ❤️</title>
+<meta name="description" content="A personalized interactive birthday experience">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient background layers (hearts, petals, sparkles) -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="bokeh"></div>
+  <canvas id="particle-canvas"></canvas>
+</div>
+
+<!-- Custom cursor (desktop only) -->
+<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+<!-- Progress indicator -->
+<nav class="progress-rail" id="progressRail" aria-label="Journey progress">
+  <ul>
+    <li data-step="0" class="active"><span class="dot"></span><span class="label">Begin</span></li>
+    <li data-step="1"><span class="dot"></span><span class="label">Balloons</span></li>
+    <li data-step="2"><span class="dot"></span><span class="label">Wish</span></li>
+    <li data-step="3"><span class="dot"></span><span class="label">Bouquet</span></li>
+    <li data-step="4"><span class="dot"></span><span class="label">Letter</span></li>
+    <li data-step="5"><span class="dot"></span><span class="label">Surprise</span></li>
+  </ul>
+</nav>
+
+<!-- Floating music player -->
+<div class="music-player" id="musicPlayer">
+  <button id="musicToggle" class="music-btn" aria-label="Play music" aria-pressed="false">
+    <svg class="icon-note" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path fill="currentColor" d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3" fill="currentColor"></circle>
+      <circle cx="18" cy="16" r="3" fill="currentColor"></circle>
+    </svg>
+  </button>
+  <button id="muteToggle" class="music-btn mute-btn" aria-label="Mute music" aria-pressed="false">
+    <svg class="icon-vol-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4z"></path>
+      <path fill="currentColor" d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12z"></path>
+    </svg>
+    <svg class="icon-vol-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:none">
+      <path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4z"></path>
+      <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2"></line>
+      <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2"></line>
+    </svg>
+  </button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/birthday-music.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<main id="app">
+
+  <!-- ============ PAGE 1 — LANDING ============ -->
+  <section class="page page-landing active" id="page-0" data-step="0">
+    <div class="floaters" aria-hidden="true">
+      <span class="float-heart">❤</span><span class="float-heart">💗</span><span class="float-heart">🌹</span>
+      <span class="float-star">✦</span><span class="float-star">✧</span>
+      <span class="float-flower">✿</span><span class="float-flower">❀</span>
+    </div>
+    <div class="glass-card landing-card fade-in-up">
+      <p class="eyebrow" id="dateEyebrow">Today is your day</p>
+      <h1 class="hero-title" id="heroTitle">Happy Birthday</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Are you excited for today's surprise?</p>
+      <button class="btn btn-primary ripple" id="beginBtn">
+        <span>Let's Begin</span> <span class="btn-heart">❤️</span>
+      </button>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ PAGE 2 — BALLOONS ============ -->
+  <section class="page page-balloons" id="page-1" data-step="1">
+    <div class="section-inner">
+      <p class="eyebrow">Surprise One</p>
+      <h2 class="section-title">Pop all 4 balloons <span class="emoji">🎈</span></h2>
+      <p class="section-sub">Tap or click each balloon to set free a little surprise</p>
+
+      <div class="balloon-counter" id="balloonCounter" aria-live="polite">0 / 4</div>
+
+      <div class="balloon-stage" id="balloonStage">
+        <button class="balloon" data-balloon="1" data-color="rose" aria-label="Pop balloon 1">
+          <svg viewBox="0 0 100 130" class="balloon-svg"><ellipse cx="50" cy="50" rx="42" ry="50" class="balloon-body"/><path d="M50 100 Q 46 110 50 118 Q 54 110 50 100" class="balloon-knot"/><line x1="50" y1="118" x2="50" y2="130" class="balloon-string"/><ellipse cx="35" cy="32" rx="10" ry="14" class="balloon-shine"/></svg>
+        </button>
+        <button class="balloon" data-balloon="2" data-color="blush" aria-label="Pop balloon 2">
+          <svg viewBox="0 0 100 130" class="balloon-svg"><ellipse cx="50" cy="50" rx="42" ry="50" class="balloon-body"/><path d="M50 100 Q 46 110 50 118 Q 54 110 50 100" class="balloon-knot"/><line x1="50" y1="118" x2="50" y2="130" class="balloon-string"/><ellipse cx="35" cy="32" rx="10" ry="14" class="balloon-shine"/></svg>
+        </button>
+        <button class="balloon" data-balloon="3" data-color="wine" aria-label="Pop balloon 3">
+          <svg viewBox="0 0 100 130" class="balloon-svg"><ellipse cx="50" cy="50" rx="42" ry="50" class="balloon-body"/><path d="M50 100 Q 46 110 50 118 Q 54 110 50 100" class="balloon-knot"/><line x1="50" y1="118" x2="50" y2="130" class="balloon-string"/><ellipse cx="35" cy="32" rx="10" ry="14" class="balloon-shine"/></svg>
+        </button>
+        <button class="balloon" data-balloon="4" data-color="lavender" aria-label="Pop balloon 4">
+          <svg viewBox="0 0 100 130" class="balloon-svg"><ellipse cx="50" cy="50" rx="42" ry="50" class="balloon-body"/><path d="M50 100 Q 46 110 50 118 Q 54 110 50 100" class="balloon-knot"/><line x1="50" y1="118" x2="50" y2="130" class="balloon-string"/><ellipse cx="35" cy="32" rx="10" ry="14" class="balloon-shine"/></svg>
+        </button>
+      </div>
+
+      <p class="reveal-text" id="balloonRevealText">You are so special ❤️</p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 — CANDLE / WISH ============ -->
+  <section class="page page-candle" id="page-2" data-step="2">
+    <div class="section-inner">
+      <p class="eyebrow">Surprise Two</p>
+      <h2 class="section-title">Close your eyes<br>&amp; make a wish <span class="emoji">🕯️✨</span></h2>
+      <p class="section-sub" id="candleHint">Blow into your mic, or tap the flame</p>
+
+      <div class="cake-stage">
+        <div class="candle-smoke" id="candleSmoke" aria-hidden="true"></div>
+        <div class="sparkle-burst" id="candleSparkles" aria-hidden="true"></div>
+        <svg viewBox="0 0 220 260" class="cake-svg" id="cakeSvg" role="img" aria-label="Birthday cake with a lit candle">
+          <ellipse cx="110" cy="235" rx="95" ry="16" class="cake-shadow"/>
+          <rect x="30" y="170" width="160" height="55" rx="10" class="cake-tier cake-tier-1"/>
+          <rect x="50" y="120" width="120" height="55" rx="10" class="cake-tier cake-tier-2"/>
+          <path class="cake-icing" d="M30 175 Q 45 160 60 175 Q 75 190 90 175 Q 105 160 120 175 Q 135 190 150 175 Q 165 160 180 175 Q 190 178 190 175 L190 178 L30 178 Z"/>
+          <circle cx="65" cy="150" r="4" class="sprinkle"/>
+          <circle cx="150" cy="200" r="4" class="sprinkle"/>
+          <circle cx="100" cy="195" r="3.5" class="sprinkle"/>
+          <circle cx="130" cy="150" r="3.5" class="sprinkle"/>
+          <rect x="104" y="90" width="10" height="34" rx="3" class="candle-body"/>
+          <g id="flameGroup" class="flame-group">
+            <path class="flame-outer" d="M109 60 C 100 75 100 88 109 92 C 118 88 118 75 109 60 Z"/>
+            <path class="flame-inner" d="M109 72 C 105 80 105 87 109 89 C 113 87 113 80 109 72 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <button class="btn btn-secondary ripple" id="blowBtn">Blow the Candle <span class="emoji">🕯️</span></button>
+
+      <div class="wish-made" id="wishMade">
+        <p class="reveal-text">Wish made? <span class="emoji">✨</span></p>
+        <button class="btn btn-primary ripple" id="candleContinueBtn" disabled>Continue <span>❤️</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 4 — ROSE BOUQUET ============ -->
+  <section class="page page-bouquet" id="page-3" data-step="3">
+    <div class="section-inner">
+      <p class="eyebrow">Surprise Three</p>
+      <h2 class="section-title">Your Rose Bouquet <span class="emoji">🌹</span></h2>
+      <p class="section-sub">Every rose, a reason I adore you</p>
+
+      <div class="bouquet-stage" id="bouquetStage">
+        <div class="bouquet-glow" aria-hidden="true"></div>
+        <div class="petal-float" id="petalFloat" aria-hidden="true"></div>
+        <svg viewBox="0 0 320 340" class="bouquet-svg" role="img" aria-label="A hand-tied bouquet of roses">
+          <path class="stem" d="M160 340 L160 210"/>
+          <path class="stem" d="M130 340 L150 200"/>
+          <path class="stem" d="M190 340 L170 200"/>
+          <path class="wrap" d="M95 340 Q160 260 225 340 Z"/>
+          <g class="rose" transform="translate(160,150)">
+            <circle r="30" class="rose-petal p1"/>
+            <circle r="22" class="rose-petal p2"/>
+            <circle r="13" class="rose-petal p3"/>
+          </g>
+          <g class="rose" transform="translate(110,170) scale(0.8)">
+            <circle r="30" class="rose-petal p1"/>
+            <circle r="22" class="rose-petal p2"/>
+            <circle r="13" class="rose-petal p3"/>
+          </g>
+          <g class="rose" transform="translate(210,170) scale(0.8)">
+            <circle r="30" class="rose-petal p1"/>
+            <circle r="22" class="rose-petal p2"/>
+            <circle r="13" class="rose-petal p3"/>
+          </g>
+          <g class="leaf" transform="translate(120,220) rotate(-30)"><ellipse rx="18" ry="8"/></g>
+          <g class="leaf" transform="translate(200,220) rotate(30)"><ellipse rx="18" ry="8"/></g>
+        </svg>
+      </div>
+
+      <p class="rose-message" id="roseMessage"></p>
+
+      <button class="btn btn-primary ripple" id="bouquetContinueBtn">Continue <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 5 — ENVELOPE / LETTER ============ -->
+  <section class="page page-letter" id="page-4" data-step="4">
+    <div class="section-inner">
+      <p class="eyebrow">Surprise Four</p>
+      <h2 class="section-title">A Message From My Heart <span class="emoji">❤️</span></h2>
+      <p class="section-sub" id="envelopeHint">Tap to open</p>
+
+      <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Open envelope to read the letter">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-content" id="letterContent"></div>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="wax-seal">❤</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary ripple" id="letterContinueBtn" disabled>One last surprise <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 6 — FINAL GIFT ============ -->
+  <section class="page page-gift" id="page-5" data-step="5">
+    <div class="section-inner">
+      <p class="eyebrow">The Final Surprise</p>
+      <h2 class="section-title" id="giftTitle">One Last Thing... <span class="emoji">🎁</span></h2>
+      <p class="section-sub" id="giftHint">Tap the gift box</p>
+
+      <button class="gift-box-btn" id="giftBox" aria-label="Open your gift">
+        <svg viewBox="0 0 200 200" class="gift-svg" id="giftSvg">
+          <rect x="30" y="90" width="140" height="95" rx="8" class="gift-base"/>
+          <rect x="30" y="90" width="140" height="24" class="gift-band-h"/>
+          <rect x="88" y="90" width="24" height="95" class="gift-band-v"/>
+          <g id="giftLid" class="gift-lid">
+            <rect x="20" y="66" width="160" height="30" rx="8" class="gift-lid-box"/>
+            <rect x="20" y="66" width="160" height="30" class="gift-lid-band"/>
+            <path d="M100 66 C 70 20 40 40 55 60 C 70 75 90 66 100 66 C 110 66 130 75 145 60 C 160 40 130 20 100 66 Z" class="gift-bow"/>
+          </g>
+        </svg>
+      </button>
+
+      <div class="final-reveal" id="finalReveal">
+        <h3 class="final-heading" id="finalHeading">Happy Birthday, My Queen ❤️</h3>
+        <p class="final-sub">May all your wishes come true.</p>
+
+        <div class="final-photos" id="finalPhotos" aria-label="Cherished memories"></div>
+
+        <p class="final-message" id="finalMessageText"></p>
+        <p class="final-signature" id="finalSignature"></p>
+
+        <!-- ===== Voice note (birthday message) ===== -->
+        <div class="voice-note-wrap" id="voiceNoteWrap">
+          <p class="voice-label" id="voiceLabel">A little voice note, just for you <span class="emoji">🎙️❤️</span></p>
+          <div class="glass-card voice-note">
+            <button class="voice-play-btn" id="voicePlayBtn" aria-label="Play voice message">
+              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"></path></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:none"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg>
+            </button>
+            <div class="voice-waveform" id="voiceWaveform"></div>
+            <span class="voice-duration" id="voiceDuration">0:00</span>
+            <audio id="voiceAudio" preload="metadata">
+              <source src="assets/birthday-message.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+        </div>
+
+        <!-- ===== Keyword unlock interaction ===== -->
+        <div class="keyword-box glass-card" id="keywordBox">
+          <p class="keyword-prompt">Comment <strong>"Birthday"</strong> to get link <span class="emoji">✨</span></p>
+          <div class="keyword-form">
+            <input type="text" id="keywordInput" class="keyword-input" placeholder="Type &quot;Birthday&quot;" aria-label="Type Birthday to unlock" autocomplete="off">
+            <button class="btn btn-primary ripple" id="unlockBtn">Unlock <span>✨</span></button>
+          </div>
+          <p class="keyword-feedback" id="keywordFeedback" aria-live="polite"></p>
+        </div>
+
+        <div class="share-message" id="shareMessage">
+          <p>💌 Made with endless love, just for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Global confetti canvas -->
+<canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
